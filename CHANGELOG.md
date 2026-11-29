@@ -1,14 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.84.0 - 2026-11-28
 
 - Settings can no longer hold a line break, whoever set it (settings page,
   API or `param.cgi`): the app removes it within 30 s. AXIS OS cannot read a
   line break back from a setting, so the next install or upgrade failed,
   AXIS OS removed the app, and installing it again could fail the same way.
-
-## 0.84.0 - 2026-11-28
-
 - Update to upstream 0.84.0.
 
 ## 0.83.2 - 2026-11-21
