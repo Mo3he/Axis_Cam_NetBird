@@ -12,6 +12,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include "param_lines.h"
+
 #define APP_NAME "NetBird_VPN"
 #define CONFIG_FILE "/usr/local/packages/NetBird_VPN/localdata/params.conf"
 #define RUN_SCRIPT "/usr/local/packages/NetBird_VPN/NetBird_VPN_run"
@@ -281,6 +283,11 @@ static int settings_apply(const char *body, size_t length) {
                 size_t name_length = (size_t)(separator - segment);
                 gchar *name = g_strndup(segment, name_length);
                 gchar *value = settings_url_decode(separator + 1, segment_length - name_length - 1);
+                gchar *clean = param_lines_clean(value);
+                if (clean) {
+                    g_free(value);
+                    value = clean;
+                }
                 if (settings_is_known(name)) {
                     GError *error = NULL;
                     if (ax_parameter_set(parameter_handle, name, value, TRUE, &error)) {
@@ -500,6 +507,7 @@ int main(void) {
             g_error_free(error);
         return 1;
     }
+    param_lines_watch(parameter_handle);
 
     ensure_parameter("Socks5Port", "11080");
     ensure_parameter("ForwardPorts", "80,443,554");

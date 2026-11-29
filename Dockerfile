@@ -18,7 +18,7 @@ FROM ${SDK_REPO}/acap-native-sdk:${SDK_VERSION}-${ARCH}-ubuntu24.04 AS package
 ARG ARCH
 COPY --from=gobuilder /out/netbird /opt/app/netbird
 COPY app /opt/app/
-COPY native/param_bridge.c native/Makefile /opt/app/
+COPY native/param_bridge.c native/param_lines.c native/param_lines.h native/Makefile /opt/app/
 RUN sed -i "s/\"BUILDARCH\"/\"${ARCH}\"/" /opt/app/manifest.json && \
     mkdir -p /opt/app/lib && cp /opt/app/netbird /opt/app/lib/netbird && \
     rm -f /opt/app/netbird && \
