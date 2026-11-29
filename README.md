@@ -12,6 +12,8 @@ cameras. It uses NetBird's embedded client and userspace netstack mode, so it
 does not require root privileges, `/dev/net/tun`, `CAP_NET_ADMIN`, or kernel
 WireGuard support.
 
+**[Visit the Homepage](https://mo3he.github.io/Axis_Cam_NetBird/)**
+
 > **Disclaimer:** Independent, community-developed ACAP package. Not an official
 > Axis product and not affiliated with, endorsed by, or supported by Axis
 > Communications AB or NetBird. Use at your own risk.
@@ -26,7 +28,7 @@ WireGuard support.
 - [Compatibility](#compatibility)
 - [Installation](#installation)
 - [Configuration](#configuration)
-- [Proxy and security](#proxy-and-security)
+- [Ports & security](#ports--security)
 - [Network routes and exit nodes](#network-routes-and-exit-nodes)
 - [Local self-hosted test server](#local-self-hosted-test-server)
 - [Build from source](#build-from-source)
@@ -118,7 +120,7 @@ The page reports the management and Signal state, assigned NetBird overlay IP,
 and active proxy address. The status endpoint is available through the ACAP
 reverse proxy at `/local/NetBird_VPN/api/status`.
 
-## Proxy and security
+## Ports & security
 
 Once connected, the camera is reachable from the NetBird network:
 
