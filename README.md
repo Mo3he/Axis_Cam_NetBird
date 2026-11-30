@@ -54,11 +54,23 @@ WireGuard support.
 
 | Package | AXIS OS | Architecture | Status |
 |---|---|---|---|
-| ACAP 4 | 10.12 – 13 | aarch64 | Supported; verified on AXIS OS 13 |
-| ACAP 4 | 10.12 – 13 | armv7hf | Build supported; hardware verification pending |
+| ACAP 4 | 10.12 – 13 | aarch64 | Supported |
+| ACAP 4 | 10.12 – 13 | armv7hf | Supported |
 
 The package is intentionally userspace-only. It does not create an OS-level
 `wt0` interface, change the camera's system routes, or require root access.
+
+### Tested on
+
+Device tests of v0.84.0 (2026-11-30) on real cameras, by the
+[device-test harness](https://github.com/Mo3he/axis-acap-standards/blob/main/STANDARD.md):
+
+| Device | AXIS OS | Architecture | Result |
+|---|---|---|---|
+| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | passed |
+| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | passed |
+| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | passed |
+| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | passed |
 
 ## Installation
 
@@ -281,7 +293,6 @@ go test ./...
 
 ## Known limitations
 
-- ARMv7hf needs hardware verification.
 - Userspace mode does not install a kernel interface or system-wide routes.
 - Serving routes relies on overriding the embedded client's built-in
   `DisableServerRoutes` setting, which the upstream embedding API does not
