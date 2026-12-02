@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.84.1 - 2026-12-02
+
+- Update to upstream 0.84.1.
+
 ## 0.84.0 - 2026-11-28
 
 - Settings can no longer hold a line break, whoever set it (settings page,

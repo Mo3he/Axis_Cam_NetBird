@@ -3,7 +3,7 @@ module github.com/Mo3he/Axis_Cam_NetBird
 go 1.26.0
 
 require (
-	github.com/netbirdio/netbird v0.84.0
+	github.com/netbirdio/netbird v0.84.1
 	github.com/things-go/go-socks5 v0.1.4
 )
 
