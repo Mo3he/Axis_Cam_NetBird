@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Security: update `pion/dtls/v3` to 3.1.16 (DTLS authentication bypass,
+  peer impersonation and handshake resource exhaustion advisories) and
+  `klauspost/compress` to 1.20.2 (panic on two-block frames). The
+  `pion/dtls/v2` advisories have no fix yet; they go away when upstream's
+  move to `pion/turn` v4 is released.
+
 ## 0.84.1 - 2026-12-02
 
 - Update to upstream 0.84.1.
