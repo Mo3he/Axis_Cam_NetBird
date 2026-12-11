@@ -1,6 +1,6 @@
 #!/bin/sh
 
-APP_DIR="/usr/local/packages/NetBird_VPN"
+APP_DIR=/usr/local/packages/NetBird_VPN
 STATE_DIR="$APP_DIR/localdata"
 PARAMS="$STATE_DIR/params.conf"
 
