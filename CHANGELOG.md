@@ -3,6 +3,9 @@
 ## 0.85.1 - 2026-12-12
 
 - Update to upstream 0.85.1.
+- Security: update `pion/stun/v3` to 3.1.5, `golang.org/x/net` to 0.64.0
+  and `pkg/sftp` to 1.13.13 for GO-2026-6163 (malformed STUN response panic),
+  GO-2026-7051 (IDNA CPU exhaustion) and GO-2026-7077 (SFTP server data race).
 - Add `PostQuantum` (`off`, `permissive` or `strict`, default `off`) to turn
   on NetBird's experimental post-quantum key exchange (ML-KEM, upstream 0.85).
   Permissive uses a post-quantum key with peers that support it and plain
