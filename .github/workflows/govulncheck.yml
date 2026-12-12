@@ -24,6 +24,7 @@ on:
       - ".github/workflows/govulncheck.yml"
   schedule:
     - cron: "11 6 * * 2"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -37,7 +38,12 @@ concurrency:
 
 jobs:
   govulncheck:
+    name: govulncheck (${{ matrix.arch }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, arm]
     steps:
       - uses: actions/checkout@v7
 
@@ -52,4 +58,4 @@ jobs:
           set -euo pipefail
           go install golang.org/x/vuln/cmd/govulncheck@latest
           cd "$MODULE_DIR"
-          GOOS=linux GOARCH=arm64 govulncheck ./... | tee -a "$GITHUB_STEP_SUMMARY"
+          GOOS=linux GOARCH=${{ matrix.arch }} GOARM=7 govulncheck ./... | tee -a "$GITHUB_STEP_SUMMARY"

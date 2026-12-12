@@ -28,6 +28,12 @@ upstream components retain their own licenses.
 
 - **github.com/things-go/go-socks5** — MIT license —
   <https://github.com/things-go/go-socks5>.
+- **Pion STUN** — MIT license — <https://github.com/pion/stun>.
+  A temporary <https://github.com/Mo3he/stun> compatibility fork backports
+  upstream commit `cfe8f95bcae610be653f084e6e81743ed1bf4176` and its
+  regression test for GO-2026-6163 onto the transport/v3 API that NetBird
+  0.85.1 supports. The replacement is pinned to a commit in `go.mod`;
+  remove it when NetBird supports the fixed upstream STUN API.
 
 The complete dependency and license metadata is recorded in `go.mod` and
 `go.sum`. This package is built with `CGO_ENABLED=0`; it does not link against

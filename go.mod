@@ -4,6 +4,7 @@ go 1.26.0
 
 require (
 	github.com/netbirdio/netbird v0.85.1
+	github.com/pion/stun/v3 v3.1.0
 	github.com/things-go/go-socks5 v0.1.4
 )
 
@@ -84,9 +85,7 @@ require (
 	github.com/pion/logging v0.2.4 // indirect
 	github.com/pion/mdns/v2 v2.0.7 // indirect
 	github.com/pion/randutil v0.1.0 // indirect
-	github.com/pion/stun/v3 v3.1.5 // indirect
 	github.com/pion/transport/v3 v3.1.1 // indirect
-	github.com/pion/transport/v4 v4.0.2 // indirect
 	github.com/pion/transport/v5 v5.0.0 // indirect
 	github.com/pion/turn/v4 v4.1.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
@@ -145,3 +144,10 @@ replace github.com/dexidp/dex/api/v2 => github.com/netbirdio/dex/api/v2 v2.0.0-2
 replace github.com/pion/ice/v4 => github.com/netbirdio/ice/v4 v4.0.0-20250908184934-6202be846b51
 
 replace golang.zx2c4.com/wireguard => github.com/netbirdio/wireguard-go v0.0.0-20261008122457-d2b1ce9bfee9
+
+// Backports GO-2026-6163 while retaining NetBird 0.85.1's transport/v3 API.
+replace github.com/pion/stun/v3 => github.com/Mo3he/stun/v3 v3.1.1-0.20261212183912-edd28c88d7db
+
+// NetBird rejects low-order keys itself; crypto 0.60 panics on its init sentinel.
+// Remove when NetBird supports the newer nacl/box API.
+replace golang.org/x/crypto => golang.org/x/crypto v0.59.0

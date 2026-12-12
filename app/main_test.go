@@ -1,12 +1,35 @@
 package main
 
 import (
+	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
 	"testing"
+
+	"github.com/pion/stun/v3"
 )
+
+func TestMalformedSTUNResponse(t *testing.T) {
+	raw := []byte{
+		0x01, 0x01, 0x00, 0x04,
+		0x21, 0x12, 0xa4, 0x42,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+		0x00, 0x20, 0x00, 0x00,
+	}
+	message := stun.New()
+	// A tight buffer exposes the zero-length attribute panic in GO-2026-6163.
+	message.Raw = raw[:len(raw):len(raw)]
+	if err := message.Decode(); err != nil {
+		t.Fatal(err)
+	}
+	var address stun.XORMappedAddress
+	if err := address.GetFrom(message); !errors.Is(err, io.ErrUnexpectedEOF) {
+		t.Fatalf("malformed STUN attribute: got %v, want unexpected EOF", err)
+	}
+}
 
 func TestPersistedPrivateKey(t *testing.T) {
 	stateDir := t.TempDir()
