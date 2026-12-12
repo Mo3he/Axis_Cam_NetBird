@@ -11,6 +11,8 @@
 - Keep `golang.org/x/crypto` at 0.59.0 through a module replacement:
   0.60.0 panics on NetBird 0.85.1's low-order-key sentinel initialization.
   NetBird's own low-order-key rejection remains in place.
+- Build with Go 1.27.5 for GO-2026-7052 (CPU exhaustion in the standard
+  library's HTTP/2 code).
 - Add `PostQuantum` (`off`, `permissive` or `strict`, default `off`) to turn
   on NetBird's experimental post-quantum key exchange (ML-KEM, upstream 0.85).
   Permissive uses a post-quantum key with peers that support it and plain
