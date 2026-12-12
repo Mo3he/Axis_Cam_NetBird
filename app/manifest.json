@@ -71,6 +71,11 @@
           "name": "AcceptRoutes",
           "default": "no",
           "type": "string"
+        },
+        {
+          "name": "PostQuantum",
+          "default": "off",
+          "type": "string"
         }
       ]
     }

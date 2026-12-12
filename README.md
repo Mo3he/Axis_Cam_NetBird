@@ -100,6 +100,7 @@ settings page after saving. Use a one-use or limited setup key where possible.
 | Inbound SOCKS5 port | `1080` | SOCKS5 port on the NetBird IP for reaching any camera port |
 | Routing peer (`RoutingMode`) | `off` | `off`, `internet` (serve routes, but not to the camera's own subnets), or `full` (serve routes including the camera's own subnets) |
 | Accept peer routes (`AcceptRoutes`) | `no` | `yes` lets the outbound proxies use routes and exit nodes from other peers |
+| Post-quantum key exchange (`PostQuantum`) | `off` | Experimental ML-KEM exchange: `permissive` uses a post-quantum key with peers that support it and plain WireGuard with the others; `strict` blocks traffic to any peer without one, so use it only when every peer runs NetBird 0.85 or later with ML-KEM on. A minimum mode set in the NetBird account applies on top |
 
 Settings are available in the app page and through the VAPIX parameter API:
 

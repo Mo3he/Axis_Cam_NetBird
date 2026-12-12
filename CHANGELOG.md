@@ -3,6 +3,14 @@
 ## 0.85.1 - 2026-12-12
 
 - Update to upstream 0.85.1.
+- Add `PostQuantum` (`off`, `permissive` or `strict`, default `off`) to turn
+  on NetBird's experimental post-quantum key exchange (ML-KEM, upstream 0.85).
+  Permissive uses a post-quantum key with peers that support it and plain
+  WireGuard with the others; strict blocks traffic to any peer until a
+  post-quantum key is in place. A minimum mode set in the NetBird account
+  applies on top. The status API reports the setting (`post_quantum`), the
+  mode in effect (`post_quantum_mode`) and the number of connected peers on a
+  post-quantum key (`post_quantum_peers`).
 
 ## 0.85.0 - 2026-12-08
 

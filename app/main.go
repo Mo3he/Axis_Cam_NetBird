@@ -56,6 +56,11 @@ func main() {
 
 	routingMode := parseRoutingMode(os.Getenv("NB_ROUTING_MODE"))
 	acceptRoutes := parseBool(os.Getenv("NB_ACCEPT_ROUTES"))
+	postQuantum := parsePostQuantum(os.Getenv("NB_POST_QUANTUM"))
+	applyPostQuantum(postQuantum)
+	if postQuantum != postQuantumOff {
+		log.Printf("post-quantum key exchange (ML-KEM) requested: %s", postQuantum)
+	}
 
 	client, err := netbird.New(netbird.Options{
 		DeviceName:    hostname(),
@@ -170,6 +175,7 @@ func main() {
 		InboundSocksAddress: inboundSocksAddress,
 		RoutingMode:         routingMode,
 		AcceptRoutes:        acceptRoutes,
+		PostQuantum:         postQuantum,
 	}
 	statusServer := &http.Server{
 		Addr: statusAddress,
@@ -274,6 +280,7 @@ type runtimeInfo struct {
 	InboundSocksAddress string
 	RoutingMode         string
 	AcceptRoutes        bool
+	PostQuantum         string
 }
 
 func writeStatus(writer http.ResponseWriter, client *netbird.Client, runtime runtimeInfo) {
@@ -293,6 +300,9 @@ func writeStatus(writer http.ResponseWriter, client *netbird.Client, runtime run
 		ServedRoutes        []string    `json:"served_routes"`
 		PeerRoutes          []peerRoute `json:"peer_routes"`
 		ExitNode            string      `json:"exit_node,omitempty"`
+		PostQuantum         string      `json:"post_quantum"`
+		PostQuantumMode     string      `json:"post_quantum_mode"`
+		PostQuantumPeers    int         `json:"post_quantum_peers"`
 		Error               string      `json:"error,omitempty"`
 	}{
 		ProxyAddress:      runtime.ProxyAddress,
@@ -301,6 +311,8 @@ func writeStatus(writer http.ResponseWriter, client *netbird.Client, runtime run
 		InboundSocks5Port: runtime.InboundSocksAddress,
 		RoutingMode:       runtime.RoutingMode,
 		AcceptRoutes:      runtime.AcceptRoutes,
+		PostQuantum:       runtime.PostQuantum,
+		PostQuantumMode:   postQuantumOff,
 		ServedRoutes:      []string{},
 		PeerRoutes:        []peerRoute{},
 	}
@@ -312,8 +324,14 @@ func writeStatus(writer http.ResponseWriter, client *netbird.Client, runtime run
 		response.Connected = response.ManagementConnected && response.SignalConnected
 		response.OverlayIP = status.LocalPeerState.IP
 		response.ManagementURL = status.ManagementState.URL
+		response.PostQuantumMode = postQuantumModeName(status.MLKEMState.Enabled, status.MLKEMState.Strict)
 		peers := make([]remotePeer, 0, len(status.Peers))
 		for _, state := range status.Peers {
+			// Upstream marks peers whose tunnel uses a post-quantum key with
+			// RosenpassEnabled, for ML-KEM as well as Rosenpass.
+			if state.RosenpassEnabled && state.ConnStatus.String() == "Connected" {
+				response.PostQuantumPeers++
+			}
 			if state.Mux == nil {
 				continue // offline peers carry no lock and serve no routes
 			}
