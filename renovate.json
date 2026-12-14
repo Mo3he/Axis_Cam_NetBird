@@ -83,9 +83,9 @@
       "enabled": false
     },
     {
-      "description": "pion/stun 3.1.7 breaks netbird v0.85.1 relay.go (pion transport mismatch). Remove when NetBird upstream > v0.85.1 fixes it.",
+      "description": "stun 3.1.7 (fork and upstream) breaks netbird v0.85.1 relay.go (pion transport mismatch). Remove when NetBird upstream > v0.85.1 fixes it.",
       "matchManagers": ["gomod"],
-      "matchPackageNames": ["github.com/pion/stun/v3"],
+      "matchPackageNames": ["github.com/Mo3he/stun/v3", "github.com/pion/stun/v3"],
       "allowedVersions": "<3.1.2"
     },
     {

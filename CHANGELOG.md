@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Renovate: hold STUN majors, `pion/stun/v3` below 3.1.2 and `golang.org/x/crypto` below 0.60.0 until NetBird upstream after v0.85.1 fixes the incompatibilities.
+- Renovate: hold STUN majors, STUN v3 (fork and upstream) below 3.1.2 and `golang.org/x/crypto` below 0.60.0 until NetBird upstream after v0.85.1 fixes the incompatibilities.
 
 ## 0.85.1 - 2026-12-12
 
