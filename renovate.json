@@ -74,6 +74,25 @@
       "matchDepTypes": ["indirect"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "No major bumps of the STUN fork or upstream STUN while netbird is on v0.85.1. Remove when NetBird upstream > v0.85.1 fixes it.",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["github.com/Mo3he/stun/**", "github.com/pion/stun/**"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "stun 3.1.7 (fork and upstream) breaks netbird v0.85.1 relay.go (pion transport mismatch). Remove when NetBird upstream > v0.85.1 fixes it.",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["github.com/Mo3he/stun/v3", "github.com/pion/stun/v3"],
+      "allowedVersions": "<3.1.2"
+    },
+    {
+      "description": "golang.org/x/crypto 0.60.0+ panics in the nacl/box X25519 low-order point check with netbird v0.85.1. Remove when NetBird upstream > v0.85.1 fixes it.",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["golang.org/x/crypto"],
+      "allowedVersions": "<0.60.0"
     }
   ]
 }
