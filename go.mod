@@ -146,7 +146,7 @@ replace github.com/pion/ice/v4 => github.com/netbirdio/ice/v4 v4.0.0-20250908184
 replace golang.zx2c4.com/wireguard => github.com/netbirdio/wireguard-go v0.0.0-20261008122457-d2b1ce9bfee9
 
 // Backports GO-2026-6163 while retaining NetBird 0.85.1's transport/v3 API.
-replace github.com/pion/stun/v3 => github.com/Mo3he/stun/v3 v3.1.1-0.20261212183912-edd28c88d7db
+replace github.com/pion/stun/v5 => github.com/Mo3he/stun/v3 v5.0.0-rc.4
 
 // NetBird rejects low-order keys itself; crypto 0.60 panics on its init sentinel.
 // Remove when NetBird supports the newer nacl/box API.
