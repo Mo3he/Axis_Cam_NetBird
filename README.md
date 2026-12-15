@@ -54,8 +54,8 @@ WireGuard support.
 
 | Package | AXIS OS | Architecture | Status |
 |---|---|---|---|
-| ACAP 4 | 10.12 – 13 | aarch64 | Supported |
-| ACAP 4 | 10.12 – 13 | armv7hf | Supported |
+| ACAP 4 | 11.11 – 13 | aarch64 | Supported |
+| ACAP 4 | 11.11 – 13 | armv7hf | Supported |
 
 The package is intentionally userspace-only. It does not create an OS-level
 `wt0` interface, change the camera's system routes, or require root access.
@@ -130,9 +130,11 @@ Once connected, the camera is reachable from the NetBird network:
 | Service | Address | Purpose |
 |---|---|---|
 | Forwarded ports | `<netbird-ip>:80 / 443 / 554` | Camera web UI, HTTPS, and RTSP over the overlay |
-| Inbound SOCKS5 | `<netbird-ip>:1080` | Reach any camera port from the NetBird network |
+| Inbound SOCKS5 | `<netbird-ip>:1080` | Reach camera ports from the NetBird network, except services bound to `127.0.0.1` only |
 | Outbound HTTP CONNECT | `127.0.0.1:18080` | Camera -> NetBird for HTTP/HTTPS |
 | Outbound SOCKS5 | `127.0.0.1:11080` | Camera -> NetBird for SOCKS5-aware apps |
+| Status API | `127.0.0.1:2205` | The settings page's status, reached through the camera's reverse proxy (admin only) |
+| Settings API | `127.0.0.1:2206` | The settings page's settings, reached through the camera's reverse proxy (admin only) |
 
 ```sh
 curl -k https://<netbird-ip>/       # camera web UI over the overlay
@@ -290,9 +292,8 @@ go test ./...
   expose. If an upstream update changes this, the app logs
   `routing peer unavailable` and continues without serving routes.
 - ICMP is not forwarded for served routes.
-- SOCKS5 and HTTP proxy traffic must target a reachable NetBird peer; the local
-  server's ordinary LAN address is blocked by the camera's `BlockLANAccess`
-  policy.
+- Unless the routing mode is `full`, the app sets `BlockLANAccess`, which drops
+  routed traffic to the camera's directly attached subnets.
 
 ## Links
 
