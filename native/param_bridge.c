@@ -1,4 +1,5 @@
 #include <axsdk/axparameter.h>
+#include <fcntl.h>
 #include <gio/gio.h>
 #include <glib-unix.h>
 #include <signal.h>
@@ -26,6 +27,21 @@
  * server rejects, so other sites cannot change settings with an admin's
  * session. */
 #define SETTINGS_ACTION_HEADER "X-NetBird-Action"
+
+/* Owner-only from creation; fchmod also tightens a file left by an older build. */
+static FILE *fopen_private(const char *path, const char *mode) {
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
+    if (fd < 0) return NULL;
+    if (fchmod(fd, 0600) < 0) {
+        int saved_errno = errno;
+        close(fd);
+        errno = saved_errno;
+        return NULL;
+    }
+    FILE *f = fdopen(fd, mode);
+    if (!f) close(fd);
+    return f;
+}
 
 static AXParameter *parameter_handle;
 static pid_t child_pid = -1;
@@ -94,7 +110,7 @@ static void load_configuration(void) {
 }
 
 static void write_configuration(void) {
-    FILE *file = fopen(CONFIG_FILE, "w");
+    FILE *file = fopen_private(CONFIG_FILE, "w");
     if (!file) {
         syslog(LOG_ERR, "open %s failed", CONFIG_FILE);
         return;
@@ -109,21 +125,25 @@ static void write_configuration(void) {
     write_shell_value(file, "ACCEPT_ROUTES", value_or(accept_routes, "no"));
     write_shell_value(file, "POST_QUANTUM", value_or(post_quantum, "off"));
     fclose(file);
-    chmod(CONFIG_FILE, 0600);
 }
 
 static void stop_child(void) {
     if (child_pid <= 0)
         return;
+    /* The child leads its own process group; signal the whole group so
+     * helper processes never orphan. */
+    kill(-child_pid, SIGTERM);
     kill(child_pid, SIGTERM);
     for (int attempt = 0; attempt < 30; attempt++) {
         int status;
         if (waitpid(child_pid, &status, WNOHANG) == child_pid) {
+            kill(-child_pid, SIGKILL);
             child_pid = -1;
             return;
         }
         usleep(100000);
     }
+    kill(-child_pid, SIGKILL);
     kill(child_pid, SIGKILL);
     waitpid(child_pid, NULL, 0);
     child_pid = -1;
@@ -137,9 +157,11 @@ static void start_child(void) {
         return;
     }
     if (child_pid == 0) {
+        setpgid(0, 0);
         execl(RUN_SCRIPT, RUN_SCRIPT, (char *)NULL);
         _exit(1);
     }
+    setpgid(child_pid, child_pid); /* race-free: also set from the parent */
     syslog(LOG_INFO, "started NetBird daemon (pid %d)", child_pid);
 }
 
