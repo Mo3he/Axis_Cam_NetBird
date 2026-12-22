@@ -551,7 +551,7 @@ int main(void) {
                            "ForwardPorts", "InboundSocks5Port", "RoutingMode", "AcceptRoutes",
                            "PostQuantum"};
     for (size_t index = 0; index < sizeof(names) / sizeof(names[0]); index++) {
-        if (!ax_parameter_register_callback(parameter_handle, names[index],
+        if (!param_lines_register(parameter_handle, names[index],
                                              parameter_changed, NULL, &error) && error) {
             syslog(LOG_WARNING, "callback %s failed: %s", names[index], error->message);
             g_error_free(error);
