@@ -79,6 +79,10 @@ Keys**. For a self-hosted server, enter its management URL, for example
 The setup key is stored as a password parameter and is never displayed in the
 settings page after saving. Use a one-use or limited setup key where possible.
 
+The settings page tells when there is a newer version. For that, the browser that
+shows the page (not the camera) asks GitHub for the newest release, at most once a day
+and when you press *Check for updates*.
+
 ## Configuration
 
 | Parameter | Default | Description |
