@@ -12,6 +12,8 @@ upstream components retain their own licenses.
   `go.mod`, which is rewritten automatically on every upstream bump. It is not
   repeated here, so that this file cannot state a version the binary does not
   contain.
+- Changed at build: one line of `client/system/osrelease_unix.go`, so that the
+  system is reported as `AXIS OS` without the text in brackets (see `Dockerfile`).
 
 ## WireGuard userspace implementation
 

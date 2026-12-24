@@ -11,8 +11,27 @@ COPY go.mod ./
 COPY go.sum ./
 RUN go mod download
 COPY app ./app
-RUN if [ "$ARCH" = aarch64 ]; then export GOARCH=arm64; else export GOARCH=arm GOARM=7; fi; \
-    GOOS=linux go build -trimpath -ldflags='-s -w' -o /out/netbird ./app
+COPY ci/reported ./ci/reported
+# NetBird reports its version and the OS name to its server. Its own release sets
+# the version with -X, so without that it says "development"; the version comes
+# from go.mod here. AXIS OS calls itself "AXIS OS (based on Poky ...)", too long
+# for NetBird's dashboard, so one line of NetBird's code is changed (in this build
+# stage only) to drop the part in brackets.
+# ci/reported then says what the server would get, with a camera's os-release.
+RUN nb=github.com/netbirdio/netbird && \
+    version=$(go list -m -f '{{.Version}}' $nb) && version=${version#v} && \
+    file=$(go list -m -f '{{.Dir}}' $nb)/client/system/osrelease_unix.go && \
+    chmod u+w "$(dirname "$file")" "$file" && \
+    sed -i 's/^\t\t\tosName = \(.*\)$/\t\t\tosName, _, _ = strings.Cut(\1, " (")/' "$file" && \
+    export GOFLAGS="-trimpath '-ldflags=-s -w -X $nb/version.version=$version'" && \
+    go build -o /tmp/reported ./ci/reported && \
+    { echo 'NAME="AXIS OS (based on Poky Wrynose from the Yocto Project)"'; echo 'VERSION_ID=12.11.187'; } > /etc/os-release && \
+    reported=$(/tmp/reported) && echo "NetBird reports: $reported" && \
+    if [ "$reported" != "$version|AXIS OS|12.11.187" ]; then \
+        echo "expected $version|AXIS OS|12.11.187" >&2; exit 1; \
+    fi && \
+    if [ "$ARCH" = aarch64 ]; then export GOARCH=arm64; else export GOARCH=arm GOARM=7; fi && \
+    GOOS=linux go build -o /out/netbird ./app
 
 FROM $SDK_REPO/acap-native-sdk:$SDK_VERSION-$ARCH-ubuntu24.04 AS package
 ARG ARCH
