@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.86.0 - 2026-12-24
 
+- Update to upstream 0.86.0.
 - NetBird's dashboard now shows the NetBird version the app runs, for example `0.85.2`,
   instead of `development`, and the system as `AXIS OS 12.11.187` instead of a long
   text that was cut off. NetBird's own updater stays off.
