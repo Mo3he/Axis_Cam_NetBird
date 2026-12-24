@@ -527,6 +527,13 @@ int main(void) {
     openlog(APP_NAME, LOG_PID, LOG_USER);
     mkdir("/usr/local/packages/NetBird_VPN/localdata", 0755);
 
+    /* First, before a library installs GLib's signal handler: a stop that arrives
+     * while the app starts (AXIS OS restarts it right after an install) waits for
+     * the main loop. Added later, it was lost, and AXIS OS killed the app after 90 s. */
+    GMainLoop *loop = g_main_loop_new(NULL, FALSE);
+    g_unix_signal_add(SIGTERM, stop_application, loop);
+    g_unix_signal_add(SIGINT, stop_application, loop);
+
     parameter_handle = ax_parameter_new(APP_NAME, &error);
     if (!parameter_handle) {
         syslog(LOG_ERR, "ax_parameter_new failed: %s", error ? error->message : "unknown");
@@ -561,9 +568,6 @@ int main(void) {
 
     settings_http_start();
 
-    GMainLoop *loop = g_main_loop_new(NULL, FALSE);
-    g_unix_signal_add(SIGTERM, stop_application, loop);
-    g_unix_signal_add(SIGINT, stop_application, loop);
     g_timeout_add_seconds(10, watchdog, NULL);
     g_timeout_add_seconds(2, clear_setup_key, NULL);
     g_main_loop_run(loop);

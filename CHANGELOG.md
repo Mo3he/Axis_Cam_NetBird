@@ -7,6 +7,10 @@
 - A setting changed through the camera's own API (`param.cgi`) in the moment the
   app starts is now used about 5 seconds later. Before, the app could miss it
   and work with the old value until its next restart.
+- A stop that comes while the app is still starting is no longer lost. Before, AXIS OS
+  could wait up to 90 seconds and then kill the app, which held up an update.
+- The page asks again for the settings when the app does not answer yet, right after a
+  start. Before, on a device without `param.cgi` (a recorder), it could show the default settings.
 - New look for the app's page, like Event Engine and the camera's own pages: a
   menu on the left (Connection, Settings, Log), the state of the VPN always at
   the top, and a layout for phones. An app that is not set up yet opens on

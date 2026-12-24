@@ -202,9 +202,9 @@
 			} catch (error) {
 				try {
 					const response = await fetch(SETTINGS_URL + '?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
-					return response.ok ? await response.json() : {};
+					return response.ok ? await response.json() : null;
 				} catch (fallbackError) {
-					return {};
+					return null;
 				}
 			}
 		}
@@ -233,8 +233,17 @@
 			if (!response.ok) throw new Error('Save failed');
 		}
 
-		async function loadSettings() {
+		// Right after a start the app may not answer yet: ask again for up to a minute.
+		// Never change a form that somebody has begun to fill in.
+		let formTouched = false;
+		document.addEventListener('input', () => { formTouched = true; }, true);
+		async function loadSettings(tries = 0) {
 			const params = await getParams();
+			if (!params) {
+				if (tries < 20) setTimeout(() => loadSettings(tries + 1), 3000);
+				return;
+			}
+			if (formTouched) return;
 			if (typeof params.ManagementURL === 'string') byId('management-url').value = params.ManagementURL;
 			if (typeof params.HTTPProxyPort === 'string') byId('proxy-port').value = params.HTTPProxyPort;
 			if (typeof params.Socks5Port === 'string') byId('socks5-port').value = params.Socks5Port;
