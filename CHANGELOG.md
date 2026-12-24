@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.85.2-1 - 2026-12-24
 
+- Changes to the app; still upstream 0.85.2.
 - Stopping the VPN process now signals its whole process group (the child is started with setpgid, the bridge uses kill(-pid)), so helper processes are not left running after a stop or restart, as in the OpenVPN and OpenConnect apps.
 - The config file with the setup key is now created owner-only (0600) from the start, instead of being tightened after it is written. A file left by an older build is tightened on the next write.
 - A setting changed through the camera's own API (`param.cgi`) in the moment the
