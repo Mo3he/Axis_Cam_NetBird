@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.86.1 - 2026-12-28
+
+- Update to upstream 0.86.1.
+
 ## 0.86.0 - 2026-12-24
 
 - Update to upstream 0.86.0.
