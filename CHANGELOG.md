@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- A setting changed at the moment when the app looked through its settings, which it
+  did every 30 seconds, could take 20 seconds or more to save, and the app stood still
+  that long. The app no longer looks on a timer: the camera tells it about each change.
+
 ## 0.86.1 - 2026-12-28
 
 - Update to upstream 0.86.1.
